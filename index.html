@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mahesh Reddy Pagadala</title>
+<title>Mahesh Reddy Pagadala | AI Engineer &amp; ML Systems Researcher</title>
 <meta name="description" content="AI engineer and researcher: deployed LLM systems, memory-failure research in neural network training, and retrieval-augmented evaluation tools. MSc Artificial Intelligence, Aston University.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lonewolf15116.github.io">
@@ -303,6 +303,38 @@
   @media (prefers-reduced-motion: no-preference) {
     .btn, .site-header nav a, .ledger a.title { transition: color 0.15s, border-color 0.15s; }
   }
+  /* December portfolio refresh: compact evidence-led cards and accessible navigation. */
+  body { margin:0; }
+  :root { --bg:#101418; --surface:#171e25; --line:#303b46; --fg:#f1f5f9; --muted:#a9b7c6; --accent:#66d9ca; }
+  .wrap { max-width:1200px; }
+  .hero { gap:40px; padding-block:64px 48px; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); }
+  .hero h1 { font-family:var(--body); font-weight:600; letter-spacing:-.045em; }
+  .hero .lede { max-width:58ch; }
+  .ledger { display:none; }
+  .hero .finding { border-radius:16px; padding:24px; }
+  .hero .finding + .label { display:none!important; }
+  .btn { border-radius:7px; }
+  .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; padding:24px 0; }
+  .stats .stat { min-width:0; }
+  .feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:24px; }
+  .feature-card { display:flex; flex-direction:column; align-items:flex-start; gap:12px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:24px; }
+  .feature-card h3 { font-family:var(--body); font-weight:600; font-size:1.25rem; }
+  .feature-card p { color:var(--muted); }
+  .feature-number { font-family:var(--mono); font-size:clamp(1.05rem,2vw,1.5rem); color:var(--accent); margin-top:auto; }
+  .small-note { font-size:14px; color:var(--muted); }
+  .skills-strip { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+  .skills-strip span { font-family:var(--mono); font-size:12px; padding:6px 11px; border:1px solid var(--line); border-radius:20px; }
+  .pub-list { margin-top:24px; border-top:1px solid var(--line); }
+  .pub-item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; align-items:center; border-bottom:1px solid var(--line); padding:22px 0; }
+  .pub-item h3 { font-family:var(--body); font-size:1.1rem; font-weight:500; margin:6px 0; }
+  .pub-item h3 a { color:var(--fg); text-decoration:none; }
+  .pub-item h3 a:hover { color:var(--accent); text-decoration:underline; }
+  .pub-item p { color:var(--muted); font-size:14px; }
+  .pub-item .btn { font-family:var(--mono); font-size:12px; white-space:nowrap; }
+  .section-head h2 { font-family:var(--body); font-weight:600; letter-spacing:-.035em; }
+  section[id], article[id] { scroll-margin-top:100px; }
+  @media(max-width:860px){.hero{grid-template-columns:1fr;gap:24px;padding-block:40px}.feature-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.pub-item{grid-template-columns:1fr;gap:8px}.pub-item .btn{justify-self:start}.site-header{position:relative}.site-header nav{gap:8px 14px}.feature-card{padding:18px}}
 </style>
 </head>
 <body>
@@ -311,7 +343,7 @@
   <header class="site-header">
     <a class="name" href="#top">Mahesh Reddy Pagadala</a>
     <nav aria-label="Sections">
-      <a href="#projects">Projects</a>
+      <a href="#featured">Featured</a><a href="#projects">Projects</a><a href="#publications">Publications</a>
       <a href="#research">Research</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -322,12 +354,12 @@
     <section class="hero" aria-labelledby="hero-title">
       <div>
         <span class="label">AI engineering · ML systems research</span>
-        <h1 id="hero-title">I build and evaluate AI systems, and investigate how they behave <em>under constraints.</em></h1>
-        <p class="lede">MSc Artificial Intelligence at <strong>Aston University</strong>, focused on AI engineering, efficient deep learning, compiler correctness and reliable ML systems. Each project below states what its repository shows and where the evidence stops.</p>
+        <h1 id="hero-title">Building reliable AI systems. <em>Proving what works.</em></h1>
+        <p class="lede">AI engineer and independent ML systems researcher with postgraduate training in Artificial Intelligence at <strong>Aston University</strong>. I build LLM applications, investigate PyTorch runtime correctness, and design reproducible evaluations for efficient deep learning.</p>
         <div class="actions">
-          <a class="btn primary" href="#projects">Explore projects</a>
+          <a class="btn primary" href="#featured">Explore selected work</a><a class="btn ghost" href="#publications">Read my research</a>
           <a class="btn ghost" href="https://github.com/lonewolf15116" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn ghost" href="#research">Research practice</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
       </div>
       <div>
@@ -387,12 +419,20 @@
     </section>
 
     <div class="stats">
-      <div class="stat"><div class="n">2</div><div class="d">Deployed AI applications, live in production</div></div>
-      <div class="stat"><div class="n">7.3×</div><div class="d">Overhead shift from a 0.10% change in memory budget</div></div>
-      <div class="stat"><div class="n">23</div><div class="d">Papers indexed and evaluated in PaperTrail</div></div>
-      <div class="stat"><div class="n">9.3/10</div><div class="d">CGPA, BCA Artificial Intelligence, KL University</div></div>
+      <div class="stat"><div class="n">5</div><div class="d">Sole-authored arXiv preprints</div></div>
+      <div class="stat"><div class="n">2</div><div class="d">Public PyTorch diagnostic contributions</div></div>
+      <div class="stat"><div class="n">5,583</div><div class="d">Valid DTR follow-up simulator executions</div></div>
+      <div class="stat"><div class="n">2</div><div class="d">Deployed AI application projects</div></div>
     </div>
-
+    <section id="featured" class="block" aria-labelledby="featured-title">
+      <div class="section-head"><span class="label">Selected work / 01</span><h2 id="featured-title">Engineering with evidence</h2><p>Three entry points for recruiters, research teams and prospective supervisors.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="label">01 / ML systems</span><h3>PyTorch correctness</h3><p>Reproduced silent gradient corruption on Windows CPU. Correct forward output, incorrect backward gradients.</p><strong class="feature-number">24,575 / 24,576</strong><p class="small-note">Gradient elements outside tolerance in the affected route.</p><a href="#pytorch-correctness">Case study →</a><a href="https://github.com/pytorch/pytorch/issues/201158#issuecomment-7639491247">Upstream evidence ↗</a></article>
+        <article class="feature-card"><span class="label">02 / Research engineering</span><h3>Efficient deep learning</h3><p>Memory feasibility, rematerialization and adaptive computation in looped language models.</p><strong class="feature-number">5 preprints</strong><p class="small-note">Sole-authored research; simulator and model evaluation evidence.</p><a href="#publications">Publication list →</a><a href="#adaptive-halting">Adaptive halting →</a></article>
+        <article class="feature-card"><span class="label">03 / Applied AI</span><h3>Veridex</h3><p>Concurrent LLM strategy critique with structured outputs, schema validation and streaming.</p><strong class="feature-number">5 critic lenses</strong><p class="small-note">FastAPI · asyncio · Next.js</p><a href="#veridex">Architecture →</a><a href="https://github.com/lonewolf15116/veridex">Source ↗</a></article>
+      </div>
+      <div class="skills-strip"><span>Python</span><span>PyTorch</span><span>torch.compile</span><span>LLM evaluation</span><span>NumPy</span><span>FastAPI</span><span>TypeScript</span><span>React</span><span>Git &amp; CI</span></div>
+    </section>
     <section id="projects" class="block" aria-labelledby="projects-title">
       <div class="section-head">
         <span class="label">Projects</span>
@@ -649,6 +689,11 @@
       </div>
     </section>
 
+    <section id="publications" class="block" aria-labelledby="publications-title">
+      <div class="section-head"><span class="label">Research / 02</span><h2 id="publications-title">Publications &amp; preprints</h2><p>Five sole-authored arXiv preprints and an earlier co-authored conference paper. Preprints are not peer-reviewed publications.</p></div>
+      <div class="pub-list"><article class="pub-item"><div><span class="label">Nov 2026 · arXiv preprint</span><h3><a href="https://arxiv.org/abs/2611.19985">When Zero Is Competitive: A Descriptive Pilot of Transformer and Gate-Graph Surrogates on Random-Angle Quantum Circuits</a></h3><p>Quantum surrogate evaluation · descriptive pilot · Mahesh Reddy Pagadala</p></div><a class="btn ghost" href="https://arxiv.org/abs/2611.19985">arXiv:2611.19985 ↗</a></article><article class="pub-item"><div><span class="label">Nov 2026 · arXiv preprint</span><h3><a href="https://arxiv.org/abs/2611.02333">When Does Adaptive Halting Win? Selection Rules Matter in Looped Language Models</a></h3><p>Adaptive computation · frozen evaluation · Mahesh Reddy Pagadala</p></div><a class="btn ghost" href="https://arxiv.org/abs/2611.02333">arXiv:2611.02333 ↗</a></article><article class="pub-item"><div><span class="label">Oct 2026 · arXiv preprint</span><h3><a href="https://arxiv.org/abs/2610.14369">When More Memory Fails: Hidden Feasibility Holes in Dynamic Tensor Rematerialization</a></h3><p>ML systems · simulator-based feasibility · Mahesh Reddy Pagadala</p></div><a class="btn ghost" href="https://arxiv.org/abs/2610.14369">arXiv:2610.14369 ↗</a></article><article class="pub-item"><div><span class="label">Oct 2026 · arXiv preprint</span><h3><a href="https://arxiv.org/abs/2610.14368">History, Adaptation, and Hidden Gain: Two Prospective Tests of Learned Predictive Control in a Synthetic Neural Population</a></h3><p>Synthetic neural control · prospective evaluation · Mahesh Reddy Pagadala</p></div><a class="btn ghost" href="https://arxiv.org/abs/2610.14368">arXiv:2610.14368 ↗</a></article><article class="pub-item"><div><span class="label">Sep 2026 · arXiv preprint</span><h3><a href="https://arxiv.org/abs/2609.31250">Deterministic Regime Switching and Feasibility Inversion in Dynamic Tensor Rematerialization</a></h3><p>Memory management · trace replay · Mahesh Reddy Pagadala</p></div><a class="btn ghost" href="https://arxiv.org/abs/2609.31250">arXiv:2609.31250 ↗</a></article><article class="pub-item"><div><span class="label">2020 · IEEE ICOEI · co-author</span><h3>Intuitive Voice Controlled Robot for Obstacle, Smoke and Fire Detection for Physically Challenged People</h3><p>Assistive robotics · earlier applied work</p></div></article></div>
+      <p class="small-note" style="margin-top:20px"><a href="https://arxiv.org/search/?searchtype=author&amp;query=Pagadala%2C+M+R">Full arXiv author index ↗</a></p>
+    </section>
     <section id="research" class="block" aria-labelledby="research-title">
       <div class="section-head">
         <span class="label">Research</span>
@@ -671,17 +716,7 @@
             <span class="label">MSc dissertation · submitted Sept 2026</span>
             <p>A budget-matched comparison of genetic algorithms and random search for hyperparameter optimisation of a CNN on Fashion-MNIST. A seeded, deterministic evaluation harness gave both methods identical compute budgets, and results are reported across seeds with effect sizes and confidence intervals. Code: <a href="https://github.com/lonewolf15116/ga-vs-random-search-hpo" target="_blank" rel="noopener">ga-vs-random-search-hpo</a>.</p>
           </div>
-          <div>
-            <span class="label">Preprint · sole author</span>
-            <p>“Deterministic Regime Switching and Feasibility Inversion in Dynamic Tensor Rematerialization”, <a href="https://arxiv.org/abs/2609.31250" target="_blank" rel="noopener">arXiv:2609.31250</a> (cs.LG, cs.DC), September 2026.</p>
-          </div>
-          <div><span class="label">Preprint · rematerialization</span><p>Hidden feasibility holes in tensor rematerialization, <a href="https://arxiv.org/abs/2610.14369">arXiv:2610.14369</a>. Simulator-based investigation; not a production GPU result.</p></div>
-          <div><span class="label">Preprint · adaptive halting</span><p>“When Does Adaptive Halting Win? Selection Rules Matter in Looped Language Models”, <a href="https://arxiv.org/abs/2611.02333">arXiv:2611.02333</a>.</p></div>
-          <div><span class="label">Publication index</span><p><a href="https://arxiv.org/search/?searchtype=author&amp;query=Pagadala%2C+M+R">Author search on arXiv</a> — additional preprints.</p></div>
-          <div>
-            <span class="label">Co-authored paper</span>
-            <p>“Intuitive Voice Controlled Robot for Obstacle, Smoke and Fire Detection for Physically Challenged People”, IEEE ICOEI 2020.</p>
-          </div>
+          <div><span class="label">Research output</span><p>See the <a href="#publications">complete publication list</a> for all five preprints and the earlier conference paper.</p></div>
         </div>
       </div>
     </section>
