@@ -323,7 +323,7 @@
       <div>
         <span class="label">AI engineering · ML systems research</span>
         <h1 id="hero-title">I build and evaluate AI systems, and investigate how they behave <em>under constraints.</em></h1>
-        <p class="lede">MSc Artificial Intelligence candidate at <strong>Aston University</strong>, focused on AI engineering, efficient deep learning and reliable ML systems. Each project below states what its repository shows and where the evidence stops.</p>
+        <p class="lede">MSc Artificial Intelligence at <strong>Aston University</strong>, focused on AI engineering, efficient deep learning, compiler correctness and reliable ML systems. Each project below states what its repository shows and where the evidence stops.</p>
         <div class="actions">
           <a class="btn primary" href="#projects">Explore projects</a>
           <a class="btn ghost" href="https://github.com/lonewolf15116" target="_blank" rel="noopener">GitHub</a>
@@ -355,6 +355,8 @@
         </div>
         <span class="label" style="display:block; margin-top:28px;">Where each project stands</span>
         <ul class="ledger">
+          <li><span class="kind">Open-source contribution · December 2026</span><a class="title" href="#pytorch-correctness">PyTorch runtime correctness</a><span class="state">Independent Windows CPU reproduction of silent SAC–Inductor gradient corruption; two upstream issue comments.</span></li>
+          <li><span class="kind">ML systems research · preprint</span><a class="title" href="#adaptive-halting">Adaptive halting in looped language models</a><span class="state">Frozen Ouro-1.4B evaluation; public manuscript and audit artifacts.</span></li>
           <li>
             <span class="kind">ML systems research</span>
             <a class="title" href="#dtr">DTR Regime Switching</a>
@@ -394,10 +396,21 @@
     <section id="projects" class="block" aria-labelledby="projects-title">
       <div class="section-head">
         <span class="label">Projects</span>
-        <h2 id="projects-title">Five case studies and one earlier build</h2>
+        <h2 id="projects-title">Selected engineering and research case studies</h2>
         <p>Ordered by how much evidence each one has today. Status and scope are stated in every entry.</p>
       </div>
 
+      <article class="study" id="pytorch-correctness">
+        <aside class="meta"><span class="pill">Open-source · issue contribution</span><dl>
+          <div><dt class="label">Upstream issue</dt><dd><a href="https://github.com/pytorch/pytorch/issues/201158">PyTorch #201158</a></dd></div>
+          <div><dt class="label">Contributions</dt><dd><a href="https://github.com/pytorch/pytorch/issues/201158#issuecomment-7638482830">Cache reproduction</a><br><a href="https://github.com/pytorch/pytorch/issues/201158#issuecomment-7639491247">Gradient diagnostics</a></dd></div>
+          <div><dt class="label">Environment</dt><dd class="mono">Windows 11 · Python 3.12<br>PyTorch 2.15.0+cpu · MSVC</dd></div></dl></aside>
+        <div><h3>PyTorch runtime correctness</h3><p class="sub">Independent reproduction of an existing silent correctness defect involving eager selective activation checkpointing (SAC) and TorchInductor.</p><div class="facts">
+          <div class="row"><span class="label">Method</span><div class="body"><p>Reproduced cached tensor corruption across six process executions. Compared compiled execution, ordinary checkpointing and selective checkpointing against an eager numerical reference in two gradient diagnostic runs.</p></div></div>
+          <div class="row"><span class="label">Evidence</span><div class="body"><p>All three routes passed forward checks. Both control routes passed gradient checks. SAC produced finite but incorrect gradients: 8,191/8,192 input and 16,384/16,384 weight gradient elements outside tolerance (atol=rtol=1e-4).</p><div class="scroll"><table class="bars"><thead><tr><th>Route</th><th>Input relative L2</th><th>Weight relative L2</th></tr></thead><tbody><tr><th>Compiled</th><td>1.157e-6</td><td>6.410e-7</td></tr><tr><th>Ordinary AC</th><td>1.157e-6</td><td>6.410e-7</td></tr><tr><th>SAC</th><td>1.432951</td><td>1.106034</td></tr></tbody></table></div><p>The SAC input gradient norm was only 1.04% above reference despite an approximately 90.9° directional error. Weight gradient magnitude also changed substantially.</p></div></div>
+          <div class="row boundary"><span class="label">Boundary</span><div class="body"><p>One workload, seed and environment; shared compilation cache location. Independent reproduction of an existing defect, not original discovery or a merged code fix. Proposed upstream <a href="https://github.com/pytorch/pytorch/pull/201974">PR #201974</a> has not been locally validated. Raw evidence is retained locally with checksums.</p></div></div>
+        </div></div>
+      </article>
       <!-- DTR -->
       <article class="study" id="dtr">
         <aside class="meta">
@@ -447,12 +460,16 @@
             </div>
             <div class="row">
               <span class="label">Follow-up</span>
-              <div class="body"><p>An exploratory follow-up, <a href="https://github.com/lonewolf15116/dtr-stability" target="_blank" rel="noopener">dtr-stability</a>, characterises feasibility holes and evaluates eviction policies for robustness across workloads and memory budgets. It has a frozen evaluation protocol, is separate from the preprint, and reports no outcome numbers yet.</p></div>
+              <div class="body"><p>An exploratory follow-up, <a href="https://github.com/lonewolf15116/dtr-stability" target="_blank" rel="noopener">dtr-stability</a>, characterises feasibility holes and evaluates eviction policies for robustness across workloads and memory budgets. Its October 2026 evidence audit records 6,243 executions, of which 5,583 were valid. ResNet-32, InceptionV4 and U-Net feasibility holes were confirmed by repeats and stock simulator checks. These are simulator results, not real-GPU evidence. See the <a href="https://github.com/lonewolf15116/dtr-stability/blob/HEAD/EVIDENCE_STATUS.md">evidence audit</a>.</p></div>
             </div>
           </div>
         </div>
       </article>
 
+      <article class="study" id="adaptive-halting">
+        <aside class="meta"><span class="pill">Research · arXiv preprint</span><dl><div><dt class="label">Preprint</dt><dd><a href="https://arxiv.org/abs/2611.02333">arXiv:2611.02333</a></dd></div><div><dt class="label">Repository</dt><dd><a href="https://github.com/lonewolf15116/lookahead-halting">lookahead-halting</a></dd></div><div><dt class="label">Model</dt><dd class="mono">Ouro-1.4B · four loops</dd></div></dl></aside>
+        <div><h3>When Does Adaptive Halting Win?</h3><p class="sub">Selection Rules Matter in Looped Language Models.</p><div class="facts"><div class="row"><span class="label">Method</span><div class="body"><p>Compared a trained stability probe, the native exit gate and an r-kl baseline under point-only and bootstrap-screened operating-point selection rules, with frozen protocols and separated confirmatory and exploratory evidence.</p></div></div><div class="row"><span class="label">Evidence</span><div class="body"><p>Manuscript numbers can be recomputed from committed artifacts using the CPU numerical audit. The repository documents provenance, selection rules and evaluation boundaries.</p></div></div><div class="row boundary"><span class="label">Boundary</span><div class="body"><p>Preprint, not peer-reviewed acceptance. Extracted development and sealed test features are not released; independent full test recomputation is therefore unavailable. No claim of universal adaptive-halting superiority.</p></div></div></div></div>
+      </article>
       <!-- Veridex -->
       <article class="study" id="veridex">
         <aside class="meta">
@@ -649,7 +666,7 @@
           </ul>
         </div>
         <div class="stack-list">
-          <h3>Dissertation and publication</h3>
+          <h3>Dissertation and selected publications</h3>
           <div>
             <span class="label">MSc dissertation · submitted Sept 2026</span>
             <p>A budget-matched comparison of genetic algorithms and random search for hyperparameter optimisation of a CNN on Fashion-MNIST. A seeded, deterministic evaluation harness gave both methods identical compute budgets, and results are reported across seeds with effect sizes and confidence intervals. Code: <a href="https://github.com/lonewolf15116/ga-vs-random-search-hpo" target="_blank" rel="noopener">ga-vs-random-search-hpo</a>.</p>
@@ -658,6 +675,9 @@
             <span class="label">Preprint · sole author</span>
             <p>“Deterministic Regime Switching and Feasibility Inversion in Dynamic Tensor Rematerialization”, <a href="https://arxiv.org/abs/2609.31250" target="_blank" rel="noopener">arXiv:2609.31250</a> (cs.LG, cs.DC), September 2026.</p>
           </div>
+          <div><span class="label">Preprint · rematerialization</span><p>Hidden feasibility holes in tensor rematerialization, <a href="https://arxiv.org/abs/2610.14369">arXiv:2610.14369</a>. Simulator-based investigation; not a production GPU result.</p></div>
+          <div><span class="label">Preprint · adaptive halting</span><p>“When Does Adaptive Halting Win? Selection Rules Matter in Looped Language Models”, <a href="https://arxiv.org/abs/2611.02333">arXiv:2611.02333</a>.</p></div>
+          <div><span class="label">Publication index</span><p><a href="https://arxiv.org/search/?searchtype=author&amp;query=Pagadala%2C+M+R">Author search on arXiv</a> — additional preprints.</p></div>
           <div>
             <span class="label">Co-authored paper</span>
             <p>“Intuitive Voice Controlled Robot for Obstacle, Smoke and Fire Detection for Physically Challenged People”, IEEE ICOEI 2020.</p>
@@ -672,7 +692,7 @@
         <h2 id="about-title">Background</h2>
       </div>
       <div class="about-text">
-        <p>I am finishing an MSc in Artificial Intelligence at Aston University, and my dissertation was submitted in September 2026. My undergraduate degree is a Bachelor of Computer Applications (AI) from KL University, finished in 2025.</p>
+        <p>My postgraduate studies are in Artificial Intelligence at Aston University, with my dissertation submitted in September 2026. My undergraduate degree is a Bachelor of Computer Applications (AI) from KL University, finished in 2025.</p>
         <p>My work sits between engineering and research: building systems that can be measured, then measuring them carefully. That means evaluation harnesses, reproducible experiments and honest limits.</p>
       </div>
     </section>
@@ -680,7 +700,7 @@
     <section id="contact" class="block" aria-labelledby="contact-title">
       <div class="section-head">
         <span class="label">Contact</span>
-        <h2 id="contact-title">Open to AI and ML engineering roles in the UK, and to research conversations.</h2>
+        <h2 id="contact-title">Open to AI and ML engineering roles in the UK, research engineering and funded PhD opportunities.</h2>
       </div>
       <ul class="contact-list">
         <li><span class="label">LinkedIn</span><a class="url" href="https://www.linkedin.com/in/mahesh-reddy-pagadala" target="_blank" rel="noopener">linkedin.com/in/mahesh-reddy-pagadala</a></li>
@@ -689,7 +709,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span class="label">Updated October 2026 · Claims taken from repository READMEs and figures</span></footer>
+  <footer class="site-footer"><span class="label">Updated 12 December 2026 · Claims grounded in repository artifacts, preprints and upstream issue contributions</span></footer>
 </div>
 </body>
 </html>
