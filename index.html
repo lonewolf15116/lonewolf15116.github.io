@@ -335,6 +335,21 @@
   section[id], article[id] { scroll-margin-top:100px; }
   @media(max-width:860px){.hero{grid-template-columns:1fr;gap:24px;padding-block:40px}.feature-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:560px){.pub-item{grid-template-columns:1fr;gap:8px}.pub-item .btn{justify-self:start}.site-header{position:relative}.site-header nav{gap:8px 14px}.feature-card{padding:18px}}
+
+  /* Steady Aim Loop: flagship research philosophy */
+  .sal-panel { border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:clamp(18px,3vw,32px); margin-top:22px; }
+  .sal-motto { font-family:var(--display); font-size:clamp(1.5rem,3vw,2.25rem); line-height:1.2; color:var(--accent); max-width:36ch; margin-bottom:14px; }
+  .sal-panel > p { max-width:76ch; }
+  .sal-stages { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:26px 0 20px; padding:0; }
+  .sal-stages li { border:1px solid var(--line); border-radius:8px; padding:15px; min-width:0; }
+  .sal-stages strong { display:block; font-size:1.05rem; margin:3px 0 6px; }
+  .sal-stages p { color:var(--muted); font-size:14px; }
+  .sal-index { color:var(--accent); font-family:var(--mono); font-size:12px; }
+  .sal-principles { display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:16px 0 20px; }
+  .sal-principles li { border:1px solid var(--line); border-radius:20px; padding:5px 11px; font-size:13px; }
+  .sal-panel .actions { margin-top:20px; }
+  @media(max-width:760px){.sal-stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:480px){.sal-stages{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -343,6 +358,7 @@
   <header class="site-header">
     <a class="name" href="#top">Mahesh Reddy Pagadala</a>
     <nav aria-label="Sections">
+      <a href="#philosophy">Philosophy</a>
       <a href="#featured">Featured</a><a href="#projects">Projects</a><a href="#publications">Publications</a>
       <a href="#research">Research</a>
       <a href="#about">About</a>
@@ -358,6 +374,7 @@
         <p class="lede">AI engineer and independent ML systems researcher with postgraduate training in Artificial Intelligence at <strong>Aston University</strong>. I build LLM applications, investigate PyTorch runtime correctness, and design reproducible evaluations for efficient deep learning.</p>
         <div class="actions">
           <a class="btn primary" href="#featured">Explore selected work</a><a class="btn ghost" href="#publications">Read my research</a>
+          <a class="btn ghost" href="#philosophy">My philosophy</a>
           <a class="btn ghost" href="https://github.com/lonewolf15116" target="_blank" rel="noopener">GitHub</a>
           <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
@@ -424,6 +441,45 @@
       <div class="stat"><div class="n">5,583</div><div class="d">Valid DTR follow-up simulator executions</div></div>
       <div class="stat"><div class="n">2</div><div class="d">Deployed AI application projects</div></div>
     </div>
+
+    <section id="philosophy" class="block" aria-labelledby="philosophy-title">
+      <div class="section-head">
+        <span class="label">Flagship philosophy · Version 3.0 · December 2026</span>
+        <h2 id="philosophy-title">Steady Aim Loop (SAL V3)</h2>
+        <p>My governing philosophy for research, engineering and consequential decisions.</p>
+      </div>
+      <div class="sal-panel">
+        <p class="sal-motto">Hold the goal steady; let evidence change the route.</p>
+        <p>I favour mastering a validated mechanism through deliberate practice, precise execution and repeatable verification over multiplying untested approaches. The aim is not more activity, but a greater ability to deliver reliable results under known constraints.</p>
+        <ol class="sal-stages" aria-label="Nine stages of the Steady Aim Loop">
+          <li><span class="sal-index">01</span><strong>Aim</strong><p>Define the objective and measurable success criteria.</p></li>
+          <li><span class="sal-index">02</span><strong>Protect</strong><p>Set risk limits, preserve resources and keep an exit route.</p></li>
+          <li><span class="sal-index">03</span><strong>Prepare</strong><p>Separate verified facts, assumptions and unknowns.</p></li>
+          <li><span class="sal-index">04</span><strong>Diagnose</strong><p>Identify mechanisms, bottlenecks, alternatives and falsifiers.</p></li>
+          <li><span class="sal-index">05</span><strong>Reframe</strong><p>Challenge the formulation when it no longer serves the objective.</p></li>
+          <li><span class="sal-index">06</span><strong>Orchestrate</strong><p>Sequence high-leverage actions, dependencies and contingencies.</p></li>
+          <li><span class="sal-index">07</span><strong>Test</strong><p>Run the smallest informative experiment with controls and predefined criteria.</p></li>
+          <li><span class="sal-index">08</span><strong>Decide</strong><p>Continue, revise, abstain or stop according to evidence.</p></li>
+          <li><span class="sal-index">09</span><strong>Compound</strong><p>Preserve reusable tools, knowledge and lessons from success and failure.</p></li>
+        </ol>
+        <p class="small-note">Repeat with accumulated evidence and capabilities. Stopping an invalid approach is a valid outcome.</p>
+        <h3 style="margin-top:24px">Governing principles</h3>
+        <ul class="sal-principles">
+          <li>Correctness before optimality</li>
+          <li>Reliability before expansion</li>
+          <li>Precision before frequency</li>
+          <li>Evidence before adaptation</li>
+          <li>Mastery before diversification</li>
+          <li>Strategic leverage</li>
+          <li>Compounding capability</li>
+          <li>Integrity throughout</li>
+        </ul>
+        <p>In practice, I establish novelty and feasibility where relevant, test correctness against strong baselines, evaluate reliability, then investigate optimality. Adaptation and scale require supporting evidence. I record the scope and limits of each result and retain negative findings.</p>
+        <p class="small-note" style="margin-top:14px">SAL is my personal synthesis of established research, engineering and decision-making practices. It is not a claim of scientific novelty or an independently validated method.</p>
+        <div class="actions"><a class="btn ghost" href="https://github.com/lonewolf15116/lonewolf15116/blob/main/STEADY_AIM_LOOP.md">Read the full SAL V3 framework</a><a class="btn ghost" href="#research">See my research practice</a></div>
+      </div>
+    </section>
+
     <section id="featured" class="block" aria-labelledby="featured-title">
       <div class="section-head"><span class="label">Selected work / 01</span><h2 id="featured-title">Engineering with evidence</h2><p>Three entry points for recruiters, research teams and prospective supervisors.</p></div>
       <div class="feature-grid">
@@ -744,7 +800,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span class="label">Updated 12 December 2026 · Claims grounded in repository artifacts, preprints and upstream issue contributions</span></footer>
+  <footer class="site-footer"><span class="label">Updated 15 December 2026 · Claims grounded in repository artifacts, preprints and upstream issue contributions</span></footer>
 </div>
 </body>
 </html>
